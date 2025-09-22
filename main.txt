@@ -1,0 +1,140 @@
+package lkab;
+
+import java.util.ArrayDeque;
+import java.util.Scanner;
+
+class item {
+	String code;
+	String name;
+	int quantity;
+
+	item(String code, String name, int quantity) {
+		this.code = code;
+		this.name = name;
+		this.quantity = quantity;
+	}
+	
+	public String toString() {
+		return code +" | "+ name + " | " + quantity ;
+	}
+	
+
+}
+
+class truck {
+	String plate;
+	String driver;
+
+	truck(String plate, String driver) {
+		this.plate = plate;
+		this.driver = driver;
+
+	}
+	
+	public String toString() {
+		return plate +" | "+ driver;
+	}
+
+}
+
+class WarehouseLoadingSystem {
+	public Scanner scan = new Scanner(System.in);
+	ArrayDeque<item> warehouseStack = new ArrayDeque<>();
+	ArrayDeque<truck> truckQueue = new ArrayDeque<>();
+
+	void storeItem() {
+		// ask user for code, name, quantity
+		
+		System.out.println("Enter code: ");
+	    String code = scan.nextLine();
+		
+		System.out.println("Enter name: ");
+		String name = scan.nextLine();
+		
+		System.out.println("Enter quantity: ");
+		int quantity = scan.nextInt();
+		
+		warehouseStack.push(code,name,quantity);
+		
+	}
+
+	void viewWarehouseStack() {
+		System.out.println("TOP ->");
+		// print "TOP →"
+		// loop through warehouseStack
+		// print each item
+		// print "← BOTTOM"
+		System.out.println("<- BOTTOM");
+	}
+
+	void registerTruck() {
+		System.out.println("Enter your plate number: ");
+	    String plate = scan.nextLine();
+	    
+	    System.out.println("Enter driver name: ");
+	    String driver = scan.nextLine();
+		
+	    truckQueue.offer(truck);
+		// truckQueue.offer(truck);
+	}
+
+	void viewWaitingTrucks() {
+		System.out.println("FRONT ->");
+		// print "FRONT →"
+		// loop through truckQueue
+		// print each truck
+		// print "← REAR"
+		System.out.println("<- REAR");
+	}
+
+	void loadNextTruck() {
+		warehouseStack.pop();
+		// pop item from warehouseStack
+		// poll truck from truckQueue
+		// if both not null → print "Loaded: [item] → [truck]"
+		// else → print "No items or trucks available"
+	}
+
+	void run() {
+		int choice;
+		Scanner sc = new Scanner(System.in);
+		do {
+			System.out.println("=== Warehouse Loading System ==="
+					+ "/n[1]Store item (push)"
+					+ "/n[2]View warehouse stack"
+					+ "/n[3]Register arriving truck (enqueue)"
+					+ "/n[4]View waiting trucks"
+					+ "/n[5]Load next truck (pop item + poll truck"
+					+ "/n[0]Exit");
+			
+			choice = sc.nextInt();
+
+			switch (choice) {
+			case 1:
+				storeItem();
+				break;
+			case 2:
+				viewWarehouseStack();
+				break;
+			case 3:
+				registerTruck();
+				break;
+			case 4:
+				viewWaitingTrucks();
+				break;
+			case 5:
+				loadNextTruck();
+				break;
+			case 0:
+				System.out.println("Exiting...");
+				break;
+			}
+		} while (choice != 0);
+	}
+
+	public class Main {
+		public static void Main(String[] args) {
+			new WarehouseLoadingSystem().run();
+		}
+	}
+}
